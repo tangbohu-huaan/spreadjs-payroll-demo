@@ -1,0 +1,136 @@
+{
+  "name": "企业月度计时算薪",
+  "main": "main",
+  "month": "2026-11",
+  "dept": "全部",
+  "people": "",
+  "lockMonth": false,
+  "lockDept": false,
+  "lockPeople": false,
+  "scrub": true,
+  "note": "适用于两部门共 100 人的月度计时薪酬。按当月工时 × 时薪计算应发，演示规则约定实发等于应发。",
+  "id": "hourly-v1",
+  "family": "hourly",
+  "version": 1,
+  "state": "已发布",
+  "rev": 1,
+  "calculationType": "net",
+  "profile": "hourly",
+  "bindings": {
+    "subtotal": "gross",
+    "net": "net"
+  },
+  "sheets": [
+    {
+      "id": "main",
+      "name": "算薪汇总",
+      "source": "",
+      "cols": [
+        {
+          "id": "emp",
+          "name": "工号",
+          "type": "text",
+          "mode": "formula",
+          "expr": "{akey}",
+          "field": "",
+          "writable": false
+        },
+        {
+          "id": "worked",
+          "name": "实际出勤时长",
+          "type": "number",
+          "mode": "formula",
+          "expr": "{hours}",
+          "field": "",
+          "writable": false
+        },
+        {
+          "id": "price",
+          "name": "时薪",
+          "type": "number",
+          "mode": "formula",
+          "expr": "{rate}",
+          "field": "",
+          "writable": false
+        },
+        {
+          "id": "gross",
+          "name": "应发金额",
+          "type": "number",
+          "mode": "formula",
+          "expr": "{worked}*{price}",
+          "field": "",
+          "writable": false
+        },
+        {
+          "id": "net",
+          "name": "实发金额",
+          "type": "number",
+          "mode": "formula",
+          "expr": "{gross}",
+          "field": "",
+          "writable": false
+        }
+      ]
+    },
+    {
+      "id": "att",
+      "name": "月考勤",
+      "source": "att",
+      "cols": [
+        {
+          "id": "akey",
+          "name": "工号",
+          "type": "text",
+          "mode": "source",
+          "expr": "",
+          "field": "key",
+          "writable": false
+        },
+        {
+          "id": "period",
+          "name": "所属期",
+          "type": "text",
+          "mode": "source",
+          "expr": "",
+          "field": "month",
+          "writable": false
+        },
+        {
+          "id": "hours",
+          "name": "实际出勤时长",
+          "type": "number",
+          "mode": "source",
+          "expr": "",
+          "field": "hours",
+          "writable": true
+        }
+      ]
+    },
+    {
+      "id": "salary",
+      "name": "月度薪资",
+      "source": "salary",
+      "cols": [
+        {
+          "id": "skey",
+          "name": "工号",
+          "type": "text",
+          "mode": "source",
+          "expr": "",
+          "field": "key",
+          "writable": false
+        },
+        {
+          "id": "rate",
+          "name": "时薪",
+          "type": "number",
+          "mode": "source",
+          "expr": "",
+          "field": "rate",
+          "writable": true
+        }
+      ]
+    }
+  ]
+}

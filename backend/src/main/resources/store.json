@@ -1,0 +1,672 @@
+{
+  "name": "门店综合考勤算薪",
+  "id": "store-v1",
+  "family": "store",
+  "profile": "store",
+  "main": "main",
+  "calculationType": "afterTax",
+  "month": "2026-11",
+  "dept": "全部",
+  "people": "",
+  "version": 1,
+  "state": "已发布",
+  "rev": 1,
+  "scrub": true,
+  "note": "100 人 · 跨表汇总计时收入、门店绩效、补贴及加班费，扣除已核定税额和其他扣款后核对实发。",
+  "bindings": {
+    "base": "base",
+    "heat": "heatPay",
+    "subtotal": "gross",
+    "net": "net",
+    "tax": "withheld"
+  },
+  "sheets": [
+    {
+      "id": "main",
+      "name": "门店薪酬汇总",
+      "source": "",
+      "cols": [
+        {
+          "id": "emp",
+          "name": "工号",
+          "type": "text",
+          "mode": "formula",
+          "field": "",
+          "expr": "{skey}",
+          "writable": false
+        },
+        {
+          "id": "employee",
+          "name": "姓名",
+          "type": "text",
+          "mode": "formula",
+          "field": "",
+          "expr": "{personName}",
+          "writable": false
+        },
+        {
+          "id": "dept",
+          "name": "部门",
+          "type": "text",
+          "mode": "formula",
+          "field": "",
+          "expr": "{department}",
+          "writable": false
+        },
+        {
+          "id": "role",
+          "name": "岗位",
+          "type": "text",
+          "mode": "formula",
+          "field": "",
+          "expr": "{position}",
+          "writable": false
+        },
+        {
+          "id": "worked",
+          "name": "计薪工时",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "{hours}",
+          "writable": false
+        },
+        {
+          "id": "price",
+          "name": "时薪",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "{rate}",
+          "writable": false
+        },
+        {
+          "id": "base",
+          "name": "基础收入",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "ROUND({worked}*{price},2)",
+          "writable": false
+        },
+        {
+          "id": "commission",
+          "name": "个人提成",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "IF({jobCode}<=2,ROUND({sales}*{commissionRate},2),0)",
+          "writable": false
+        },
+        {
+          "id": "turnBonus",
+          "name": "翻台奖金",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "IF({turns}>={turnLimit},{turnPrize},0)",
+          "writable": false
+        },
+        {
+          "id": "reviewBonus",
+          "name": "好评奖金",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "IF({reviews}>={reviewLimit},{reviewPrize},0)",
+          "writable": false
+        },
+        {
+          "id": "lossBonus",
+          "name": "损耗控制奖",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "IF({jobCode}=3,IF({loss}<={lossLow},{lossPrize},0),0)",
+          "writable": false
+        },
+        {
+          "id": "nightPay",
+          "name": "夜宵补贴",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "{night}*{nightRate}",
+          "writable": false
+        },
+        {
+          "id": "heatPay",
+          "name": "高温补贴",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "{heat}",
+          "writable": false
+        },
+        {
+          "id": "yearsPay",
+          "name": "工龄补贴",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "IF({flexible}=1,0,MIN({serviceYears}*{yearsRate},{yearsCap}))",
+          "writable": false
+        },
+        {
+          "id": "fullPay",
+          "name": "全勤奖",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "IF({actual}>={scheduled},{fullPrize},0)",
+          "writable": false
+        },
+        {
+          "id": "mealPay",
+          "name": "餐补",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "{actual}*{mealRate}",
+          "writable": false
+        },
+        {
+          "id": "overtime",
+          "name": "加班工资",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "ROUND({base}/{standardDays}/{standardHours}*({holiday}*{holidayMult}+{weekend}*{weekendMult}),2)",
+          "writable": false
+        },
+        {
+          "id": "adj",
+          "name": "当月补录金额",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "{adjust}",
+          "writable": false
+        },
+        {
+          "id": "gross",
+          "name": "应发工资",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "ROUND(SUM({base},{commission},{turnBonus},{reviewBonus},{lossBonus},{nightPay},{heatPay},{yearsPay},{fullPay},{mealPay},{overtime},{adj}),2)",
+          "writable": false
+        },
+        {
+          "id": "withheld",
+          "name": "本期已核定税额",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "{tax}",
+          "writable": false
+        },
+        {
+          "id": "lossCharge",
+          "name": "损耗扣款",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "IF({jobCode}=3,IF({loss}>{lossHigh},{lossDed},0),0)",
+          "writable": false
+        },
+        {
+          "id": "otherCharge",
+          "name": "其他扣款",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "{otherDed}",
+          "writable": false
+        },
+        {
+          "id": "deductions",
+          "name": "扣款合计",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "SUM({withheld},{lossCharge},{otherCharge})",
+          "writable": false
+        },
+        {
+          "id": "net",
+          "name": "实发工资",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "ROUND({gross}-{deductions},2)",
+          "writable": false
+        }
+      ]
+    },
+    {
+      "id": "staff",
+      "name": "门店员工档案",
+      "source": "staff",
+      "cols": [
+        {
+          "id": "skey",
+          "name": "工号",
+          "type": "text",
+          "mode": "source",
+          "field": "key",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "personName",
+          "name": "姓名",
+          "type": "text",
+          "mode": "source",
+          "field": "name",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "department",
+          "name": "部门",
+          "type": "text",
+          "mode": "source",
+          "field": "dept",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "position",
+          "name": "岗位",
+          "type": "text",
+          "mode": "source",
+          "field": "job",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "jobCode",
+          "name": "岗位代码（1服务员、2收银员、3后厨）",
+          "type": "number",
+          "mode": "source",
+          "field": "jobCode",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "serviceYears",
+          "name": "已满工龄（年）",
+          "type": "number",
+          "mode": "source",
+          "field": "serviceYears",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "flexible",
+          "name": "灵活用工标志（1是、0否）",
+          "type": "number",
+          "mode": "source",
+          "field": "flexible",
+          "expr": "",
+          "writable": false
+        }
+      ]
+    },
+    {
+      "id": "salary",
+      "name": "门店月度薪资",
+      "source": "salary",
+      "cols": [
+        {
+          "id": "pkey",
+          "name": "工号",
+          "type": "text",
+          "mode": "source",
+          "field": "key",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "pmonth",
+          "name": "所属期",
+          "type": "text",
+          "mode": "source",
+          "field": "month",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "rate",
+          "name": "时薪",
+          "type": "number",
+          "mode": "source",
+          "field": "rate",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "sales",
+          "name": "个人推销金额",
+          "type": "number",
+          "mode": "source",
+          "field": "sales",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "turns",
+          "name": "门店翻台率（倍）",
+          "type": "number",
+          "mode": "source",
+          "field": "turns",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "reviews",
+          "name": "顾客好评数",
+          "type": "number",
+          "mode": "source",
+          "field": "reviews",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "loss",
+          "name": "食材损耗率",
+          "type": "number",
+          "mode": "source",
+          "field": "loss",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "heat",
+          "name": "本月高温补贴",
+          "type": "number",
+          "mode": "source",
+          "field": "heat",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "tax",
+          "name": "本期已核定税额",
+          "type": "number",
+          "mode": "source",
+          "field": "tax",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "otherDed",
+          "name": "其他扣款",
+          "type": "number",
+          "mode": "source",
+          "field": "otherDed",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "adjust",
+          "name": "补录金额",
+          "type": "number",
+          "mode": "manual",
+          "field": "",
+          "expr": "",
+          "writable": false
+        }
+      ]
+    },
+    {
+      "id": "att",
+      "name": "门店月度考勤",
+      "source": "att",
+      "cols": [
+        {
+          "id": "akey",
+          "name": "工号",
+          "type": "text",
+          "mode": "source",
+          "field": "key",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "amonth",
+          "name": "所属期",
+          "type": "text",
+          "mode": "source",
+          "field": "month",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "hours",
+          "name": "实际出勤时长",
+          "type": "number",
+          "mode": "source",
+          "field": "hours",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "actual",
+          "name": "实际出勤天数",
+          "type": "number",
+          "mode": "source",
+          "field": "actual",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "scheduled",
+          "name": "应出勤天数",
+          "type": "number",
+          "mode": "source",
+          "field": "days",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "night",
+          "name": "夜宵出勤次数",
+          "type": "number",
+          "mode": "source",
+          "field": "night",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "holiday",
+          "name": "节假日加班小时",
+          "type": "number",
+          "mode": "source",
+          "field": "holiday",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "weekend",
+          "name": "周末加班小时",
+          "type": "number",
+          "mode": "source",
+          "field": "weekend",
+          "expr": "",
+          "writable": true
+        }
+      ]
+    },
+    {
+      "id": "param",
+      "name": "门店薪酬参数",
+      "source": "param",
+      "cols": [
+        {
+          "id": "commissionRate",
+          "name": "销售提成比例",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "0.1",
+          "writable": false
+        },
+        {
+          "id": "turnLimit",
+          "name": "翻台奖门槛（倍）",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "5",
+          "writable": false
+        },
+        {
+          "id": "turnPrize",
+          "name": "翻台奖金额",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "800",
+          "writable": false
+        },
+        {
+          "id": "reviewLimit",
+          "name": "好评奖门槛（条）",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "50",
+          "writable": false
+        },
+        {
+          "id": "reviewPrize",
+          "name": "好评奖金额",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "500",
+          "writable": false
+        },
+        {
+          "id": "lossLow",
+          "name": "损耗奖励上限",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "0.03",
+          "writable": false
+        },
+        {
+          "id": "lossPrize",
+          "name": "损耗奖金额",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "600",
+          "writable": false
+        },
+        {
+          "id": "lossHigh",
+          "name": "损耗扣款门槛",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "0.05",
+          "writable": false
+        },
+        {
+          "id": "lossDed",
+          "name": "损耗扣款金额",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "500",
+          "writable": false
+        },
+        {
+          "id": "nightRate",
+          "name": "夜宵补贴每次",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "30",
+          "writable": false
+        },
+        {
+          "id": "yearsRate",
+          "name": "工龄补贴每年",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "100",
+          "writable": false
+        },
+        {
+          "id": "yearsCap",
+          "name": "工龄补贴上限",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "500",
+          "writable": false
+        },
+        {
+          "id": "fullPrize",
+          "name": "全勤奖金额",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "150",
+          "writable": false
+        },
+        {
+          "id": "mealRate",
+          "name": "餐补每日",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "30",
+          "writable": false
+        },
+        {
+          "id": "standardDays",
+          "name": "月折算天数",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "21.75",
+          "writable": false
+        },
+        {
+          "id": "standardHours",
+          "name": "每日标准工时",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "8",
+          "writable": false
+        },
+        {
+          "id": "holidayMult",
+          "name": "节假日加班倍数",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "3",
+          "writable": false
+        },
+        {
+          "id": "weekendMult",
+          "name": "周末加班倍数",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "2",
+          "writable": false
+        }
+      ]
+    }
+  ]
+}

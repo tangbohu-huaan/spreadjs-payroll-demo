@@ -1,0 +1,1606 @@
+{
+  "id": "attendance-original-v1",
+  "family": "attendance-original",
+  "profile": "attendance-original",
+  "name": "餐饮门店考勤薪酬",
+  "main": "main",
+  "calculationType": "income",
+  "state": "已发布",
+  "version": 1,
+  "rev": 1,
+  "scrub": true,
+  "month": "2026-11",
+  "dept": "全部",
+  "note": "按月核对餐饮门店员工的计时工资、销售提成、翻台奖金和夜宵补贴，汇总个人应发工资。",
+  "bindings": {
+    "base": "main_X",
+    "subtotal": "main_AG"
+  },
+  "sheets": [
+    {
+      "id": "main",
+      "name": "算薪算税聚合表",
+      "source": "staff",
+      "cols": [
+        {
+          "id": "main_A",
+          "name": "姓名",
+          "type": "text",
+          "mode": "formula",
+          "field": "",
+          "expr": "XLOOKUP({main_C},{#staff_C},{#staff_D})",
+          "writable": false,
+          "firstFormula": "_xlfn.XLOOKUP(bind202605090044[[#This Row],[证件号码]],'员工信息表(employee)'!C:C,'员工信息表(employee)'!D:D)"
+        },
+        {
+          "id": "main_B",
+          "name": "证件类型",
+          "type": "text",
+          "mode": "formula",
+          "field": "",
+          "expr": "XLOOKUP({main_C},{staff_C},{staff_B})",
+          "writable": false,
+          "firstFormula": "_xlfn.XLOOKUP(bind202605090044[[#This Row],[证件号码]],bind2024111400000001[[#This Row],[证件号码]],bind2024111400000001[[#This Row],[证件类型]])"
+        },
+        {
+          "id": "main_C",
+          "name": "证件号码",
+          "type": "text",
+          "mode": "formula",
+          "field": "",
+          "expr": "{staff_C}",
+          "writable": false,
+          "firstFormula": "bind2024111400000001[[#This Row],[证件号码]]"
+        },
+        {
+          "id": "main_D",
+          "name": "银行卡号",
+          "type": "text",
+          "mode": "formula",
+          "field": "",
+          "expr": "XLOOKUP({main_C},{staff_C},{staff_H})",
+          "writable": false,
+          "firstFormula": "_xlfn.XLOOKUP(bind202605090044[[#This Row],[证件号码]],bind2024111400000001[[#This Row],[证件号码]],bind2024111400000001[[#This Row],[工资卡号]])"
+        },
+        {
+          "id": "main_E",
+          "name": "手机号",
+          "type": "text",
+          "mode": "formula",
+          "field": "",
+          "expr": "XLOOKUP({main_C},{staff_C},{staff_E})",
+          "writable": false,
+          "firstFormula": "_xlfn.XLOOKUP(bind202605090044[[#This Row],[证件号码]],bind2024111400000001[[#This Row],[证件号码]],bind2024111400000001[[#This Row],[手机号]])"
+        },
+        {
+          "id": "main_F",
+          "name": "钱包编号/手机号",
+          "type": "text",
+          "mode": "manual",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "main_G",
+          "name": "收款人摘要",
+          "type": "text",
+          "mode": "manual",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "main_H",
+          "name": "所属门店",
+          "type": "text",
+          "mode": "formula",
+          "field": "",
+          "expr": "XLOOKUP({main_C},{#salary_B},{#salary_M})",
+          "writable": false,
+          "firstFormula": "_xlfn.XLOOKUP(bind202605090044[[#This Row],[证件号码]],本月薪资表!B:B,本月薪资表!M:M)"
+        },
+        {
+          "id": "main_I",
+          "name": "用工类型",
+          "type": "text",
+          "mode": "formula",
+          "field": "",
+          "expr": "XLOOKUP({main_C},{#salary_B},{#salary_N})",
+          "writable": false,
+          "firstFormula": "_xlfn.XLOOKUP(bind202605090044[[#This Row],[证件号码]],本月薪资表!B:B,本月薪资表!N:N)"
+        },
+        {
+          "id": "main_J",
+          "name": "岗位类型",
+          "type": "text",
+          "mode": "formula",
+          "field": "",
+          "expr": "XLOOKUP({main_C},{#salary_B},{#salary_O})",
+          "writable": false,
+          "firstFormula": "_xlfn.XLOOKUP(bind202605090044[[#This Row],[证件号码]],本月薪资表!B:B,本月薪资表!O:O)"
+        },
+        {
+          "id": "main_K",
+          "name": "健康证有效期",
+          "type": "text",
+          "mode": "source",
+          "field": "healthExpiry",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "main_L",
+          "name": "时薪",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "XLOOKUP({main_C},{#salary_B},{#salary_P})",
+          "writable": false,
+          "firstFormula": "_xlfn.XLOOKUP(bind202605090044[[#This Row],[证件号码]],本月薪资表!B:B,本月薪资表!P:P)"
+        },
+        {
+          "id": "main_M",
+          "name": "入职日期",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "XLOOKUP({main_C},{staff_C},{staff_V})",
+          "writable": false,
+          "firstFormula": "_xlfn.XLOOKUP(bind202605090044[[#This Row],[证件号码]],bind2024111400000001[[#This Row],[证件号码]],bind2024111400000001[[#This Row],[入职日期]])"
+        },
+        {
+          "id": "main_N",
+          "name": "个人推销金额",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "XLOOKUP({main_C},{#salary_B},{#salary_T})",
+          "writable": false,
+          "firstFormula": "_xlfn.XLOOKUP(bind202605090044[[#This Row],[证件号码]],本月薪资表!B:B,本月薪资表!T:T)"
+        },
+        {
+          "id": "main_O",
+          "name": "门店翻台率(倍)",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "XLOOKUP({main_C},{#salary_B},{#salary_Q})",
+          "writable": false,
+          "firstFormula": "_xlfn.XLOOKUP(bind202605090044[[#This Row],[证件号码]],本月薪资表!B:B,本月薪资表!Q:Q)"
+        },
+        {
+          "id": "main_P",
+          "name": "出勤时长(小时)",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "XLOOKUP({main_C},{#salary_B},{#salary_I})",
+          "writable": false,
+          "firstFormula": "_xlfn.XLOOKUP(bind202605090044[[#This Row],[证件号码]],本月薪资表!B:B,本月薪资表!I:I)"
+        },
+        {
+          "id": "main_Q",
+          "name": "月度出勤天数",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "XLOOKUP({main_C},{#att_H},{#att_F})",
+          "writable": false,
+          "firstFormula": "_xlfn.XLOOKUP(bind202605090044[[#This Row],[证件号码]],月考勤统计表!H:H,月考勤统计表!F:F)"
+        },
+        {
+          "id": "main_R",
+          "name": "夜宵出勤次数",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "8",
+          "writable": false,
+          "firstFormula": "8"
+        },
+        {
+          "id": "main_S",
+          "name": "节假日加班(小时)",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "XLOOKUP({main_C},{#att_H},{#att_D})",
+          "writable": false,
+          "firstFormula": "_xlfn.XLOOKUP(bind202605090044[[#This Row],[证件号码]],月考勤统计表!H:H,月考勤统计表!D:D)"
+        },
+        {
+          "id": "main_T",
+          "name": "周末加班(小时)",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "XLOOKUP({main_C},{#att_H},{#att_C})",
+          "writable": false,
+          "firstFormula": "_xlfn.XLOOKUP(bind202605090044[[#This Row],[证件号码]],月考勤统计表!H:H,月考勤统计表!C:C)"
+        },
+        {
+          "id": "main_U",
+          "name": "全勤状态",
+          "type": "text",
+          "mode": "formula",
+          "field": "",
+          "expr": "IF({main_Q}>22,\"全勤\",\"非全勤\")",
+          "writable": false,
+          "firstFormula": "IF(bind202605090044[[#This Row],[月度出勤天数]]>22,\"全勤\",\"非全勤\")"
+        },
+        {
+          "id": "main_V",
+          "name": "食材损耗率(%)",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "XLOOKUP({main_C},{#salary_B},{#salary_R})",
+          "writable": false,
+          "firstFormula": "_xlfn.XLOOKUP(bind202605090044[[#This Row],[证件号码]],本月薪资表!B:B,本月薪资表!R:R)"
+        },
+        {
+          "id": "main_W",
+          "name": "顾客好评数(条)",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "XLOOKUP({main_C},{#salary_B},{#salary_S})",
+          "writable": false,
+          "firstFormula": "_xlfn.XLOOKUP(bind202605090044[[#This Row],[证件号码]],本月薪资表!B:B,本月薪资表!S:S)"
+        },
+        {
+          "id": "main_X",
+          "name": "基础收入",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "{main_L}*{main_P}",
+          "writable": false,
+          "firstFormula": "L2*P2"
+        },
+        {
+          "id": "main_Y",
+          "name": "个人提成",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "IF(OR({main_J}=\"服务员\",{main_J}=\"收银员\"),{main_N}*VLOOKUP(\"酒水提成比例\",{#param_A}:{#param_B},2,0),0)",
+          "writable": false,
+          "firstFormula": "IF(OR(J2=\"服务员\",J2=\"收银员\"),N2*VLOOKUP(\"酒水提成比例\",参数表!A:B,2,0),0)"
+        },
+        {
+          "id": "main_Z",
+          "name": "翻台奖金",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "IF({main_O}>=5,VLOOKUP(\"翻台率奖\",{#param_A}:{#param_B},2,0),0)",
+          "writable": false,
+          "firstFormula": "IF(O2>=5,VLOOKUP(\"翻台率奖\",参数表!A:B,2,0),0)"
+        },
+        {
+          "id": "main_AA",
+          "name": "好评奖金",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "IF({main_W}>=50,VLOOKUP(\"好评奖\",{#param_A}:{#param_B},2,0),0)",
+          "writable": false,
+          "firstFormula": "IF(W2>=50,VLOOKUP(\"好评奖\",参数表!A:B,2,0),0)"
+        },
+        {
+          "id": "main_AB",
+          "name": "损耗奖金",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "IF({main_J}=\"后厨\",IF({main_V}<=3,VLOOKUP(\"损耗控制奖\",{#param_A}:{#param_B},2,0),0),0)",
+          "writable": false,
+          "firstFormula": "IF(J2=\"后厨\",IF(V2<=3,VLOOKUP(\"损耗控制奖\",参数表!A:B,2,0),0),0)"
+        },
+        {
+          "id": "main_AC",
+          "name": "夜宵补贴",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "{main_R}*VLOOKUP(\"夜宵补贴\",{#param_A}:{#param_B},2,0)",
+          "writable": false,
+          "firstFormula": "R2*VLOOKUP(\"夜宵补贴\",参数表!A:B,2,0)"
+        },
+        {
+          "id": "main_AD",
+          "name": "高温补贴",
+          "type": "text",
+          "mode": "formula",
+          "field": "",
+          "expr": "XLOOKUP({main_A},{#salary_T},{#salary_I},\"\",0)",
+          "writable": false,
+          "firstFormula": "_xlfn.XLOOKUP(A2,本月薪资表!T:T,本月薪资表!I:I,\"\",0)"
+        },
+        {
+          "id": "main_AE",
+          "name": "工龄补贴",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "IF({main_I}=\"灵活用工\",0,MIN((YEAR(TODAY())-YEAR({main_M}))*VLOOKUP(\"工龄补贴\",{#param_A}:{#param_B},2,0),VLOOKUP(\"工龄补贴上限\",{#param_A}:{#param_B},2,0)))",
+          "writable": false,
+          "firstFormula": "IF(I2=\"灵活用工\",0,MIN((YEAR(TODAY())-YEAR(M2))*VLOOKUP(\"工龄补贴\",参数表!A:B,2,0),VLOOKUP(\"工龄补贴上限\",参数表!A:B,2,0)))"
+        },
+        {
+          "id": "main_AF",
+          "name": "加班工资",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "ROUND(({main_X}/21.75/8)*({main_S}*3+{main_T}*2),2)",
+          "writable": false,
+          "firstFormula": "ROUND((X2/21.75/8)*(S2*3+T2*2),2)"
+        },
+        {
+          "id": "main_AG",
+          "name": "应发工资",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "ROUND(SUM({main_X},{main_Y},{main_Z},{main_AA},{main_AB},{main_AC},{main_AD},{main_AE},{main_AF})-{main_AI},2)",
+          "writable": false,
+          "firstFormula": "ROUND(SUM(X2:AF2)-AI2,2)"
+        },
+        {
+          "id": "main_AH",
+          "name": "应扣税额",
+          "type": "number",
+          "mode": "manual",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "main_AI",
+          "name": "损耗扣款",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "IF({main_K}=\"后厨\",IF({main_W}>5,VLOOKUP(\"损耗扣款\",{#param_B}:{#param_C},2,0),0),0)",
+          "writable": false,
+          "firstFormula": "IF(K2=\"后厨\",IF(W2>5,VLOOKUP(\"损耗扣款\",参数表!B:C,2,0),0),0)"
+        },
+        {
+          "id": "main_AJ",
+          "name": "其他扣款",
+          "type": "number",
+          "mode": "manual",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "main_AK",
+          "name": "扣款总计",
+          "type": "number",
+          "mode": "formula",
+          "field": "",
+          "expr": "SUM({main_AH},{main_AI},{main_AJ})",
+          "writable": false,
+          "firstFormula": "SUM(AH2:AJ2)"
+        },
+        {
+          "id": "main_AL",
+          "name": "实发工资",
+          "type": "number",
+          "mode": "manual",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "main_AM",
+          "name": "主管税务机关名称（税务分局）",
+          "type": "text",
+          "mode": "manual",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "main_AN",
+          "name": "备注",
+          "type": "text",
+          "mode": "manual",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "main_AO",
+          "name": "减免税额",
+          "type": "number",
+          "mode": "manual",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "main_AP",
+          "name": "本期免税收入",
+          "type": "number",
+          "mode": "manual",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "main_AQ",
+          "name": "准予扣除的捐赠额",
+          "type": "number",
+          "mode": "manual",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "main_AR",
+          "name": "钱包名称",
+          "type": "text",
+          "mode": "manual",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "main_AS",
+          "name": "账户开户银行",
+          "type": "text",
+          "mode": "manual",
+          "field": "",
+          "expr": "",
+          "writable": false
+        }
+      ],
+      "tableName": "bind202605090044"
+    },
+    {
+      "id": "staff",
+      "name": "员工信息表(employee)",
+      "source": "staff",
+      "cols": [
+        {
+          "id": "staff_A",
+          "name": "员工ID",
+          "type": "text",
+          "mode": "source",
+          "field": "key",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_B",
+          "name": "证件类型",
+          "type": "text",
+          "mode": "source",
+          "field": "documentType",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_C",
+          "name": "证件号码",
+          "type": "text",
+          "mode": "source",
+          "field": "document",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_D",
+          "name": "姓名",
+          "type": "text",
+          "mode": "source",
+          "field": "name",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_E",
+          "name": "手机号",
+          "type": "text",
+          "mode": "source",
+          "field": "phone",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_F",
+          "name": "是否已婚",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_G",
+          "name": "是否已育",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_H",
+          "name": "工资卡号",
+          "type": "text",
+          "mode": "source",
+          "field": "card",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_I",
+          "name": "部门",
+          "type": "text",
+          "mode": "source",
+          "field": "dept",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_J",
+          "name": "机构ID",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_K",
+          "name": "性别",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_L",
+          "name": "员工类型",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_M",
+          "name": "员工状态",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_N",
+          "name": "微信openId",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_O",
+          "name": "曾用名",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_P",
+          "name": "头像",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_Q",
+          "name": "工号1",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_R",
+          "name": "工作邮箱",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_S",
+          "name": "工作地",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_T",
+          "name": "座机号码",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_U",
+          "name": "汇报上级",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_V",
+          "name": "入职日期",
+          "type": "number",
+          "mode": "source",
+          "field": "hireDate",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_W",
+          "name": "试用期起始日期",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_X",
+          "name": "试用期截止日期",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_Y",
+          "name": "试用期工资截止日期",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_Z",
+          "name": "转正日期",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AA",
+          "name": "司龄开始日期",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AB",
+          "name": "工龄",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AC",
+          "name": "现单位工龄",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AD",
+          "name": "试用期",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AE",
+          "name": "出生日期",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AF",
+          "name": "国籍",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AG",
+          "name": "个人邮箱",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AH",
+          "name": "年龄",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AI",
+          "name": "证件有效起始日期",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AJ",
+          "name": "证件有效结束日期",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AK",
+          "name": "证件签发日期",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AL",
+          "name": "民族",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AM",
+          "name": "政治面貌",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AN",
+          "name": "首次工作日期",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AO",
+          "name": "户籍所在地编码",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AP",
+          "name": "身份证地址编码",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AQ",
+          "name": "现住地址编码",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AR",
+          "name": "联系地址编码",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AS",
+          "name": "离职申请日期",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AT",
+          "name": "实际离职日期",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AU",
+          "name": "薪资结算日期",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AV",
+          "name": "离职类型",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AW",
+          "name": "离职原因",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AX",
+          "name": "工资卡户名",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AY",
+          "name": "本行卡标记",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_AZ",
+          "name": "开户银行",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BA",
+          "name": "开户地",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BB",
+          "name": "基本信息备注",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BC",
+          "name": "离职备注",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BD",
+          "name": "紧急联系人",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BE",
+          "name": "紧急联系人关系",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BF",
+          "name": "紧急联系人电话",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BG",
+          "name": "户籍所在地",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BH",
+          "name": "身份证地址",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BI",
+          "name": "现住地址",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BJ",
+          "name": "联系地址",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BK",
+          "name": "创建时间",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BL",
+          "name": "更新时间",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BM",
+          "name": "修改人",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BN",
+          "name": "证件有效期类型",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BO",
+          "name": "同步类型",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BP",
+          "name": "同步状态",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BQ",
+          "name": "同步时间",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BR",
+          "name": "司龄",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BS",
+          "name": "开户行联行号",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BT",
+          "name": "绑定状态",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BU",
+          "name": "超管企架用户中心用户id",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BV",
+          "name": "企业ecif客户号",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BW",
+          "name": "个人社保账号",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BX",
+          "name": "个人公积金账号",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BY",
+          "name": "超管标志",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_BZ",
+          "name": "登录标志(最近一次登录)",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_CA",
+          "name": "第三方userid",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_CB",
+          "name": "是否第三方管理员",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_CC",
+          "name": "数据来源",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_CD",
+          "name": "数据来源版本",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_CE",
+          "name": "岗位",
+          "type": "text",
+          "mode": "source",
+          "field": "job",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "staff_CF",
+          "name": "职级",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        }
+      ],
+      "tableName": "bind2024111400000001"
+    },
+    {
+      "id": "salary",
+      "name": "本月薪资表",
+      "source": "salary",
+      "cols": [
+        {
+          "id": "salary_A",
+          "name": "姓名",
+          "type": "text",
+          "mode": "source",
+          "field": "name",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "salary_B",
+          "name": "证件号码",
+          "type": "text",
+          "mode": "source",
+          "field": "document",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "salary_C",
+          "name": "基本工资",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "salary_D",
+          "name": "岗位补贴",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "salary_E",
+          "name": "餐补",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "salary_F",
+          "name": "交通补贴",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "salary_G",
+          "name": "通讯补贴",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "salary_H",
+          "name": "住房补贴",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "salary_I",
+          "name": "高温补贴",
+          "type": "number",
+          "mode": "source",
+          "field": "heat",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "salary_J",
+          "name": "取暖费",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "salary_K",
+          "name": "其他补贴",
+          "type": "number",
+          "mode": "pending",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "salary_L",
+          "name": "证件类型",
+          "type": "text",
+          "mode": "source",
+          "field": "documentType",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "salary_M",
+          "name": "所属门店",
+          "type": "text",
+          "mode": "source",
+          "field": "dept",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "salary_N",
+          "name": "用工类型",
+          "type": "text",
+          "mode": "source",
+          "field": "employment",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "salary_O",
+          "name": "岗位类型",
+          "type": "text",
+          "mode": "source",
+          "field": "job",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "salary_P",
+          "name": "时薪",
+          "type": "number",
+          "mode": "source",
+          "field": "rate",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "salary_Q",
+          "name": "岗位翻台率",
+          "type": "number",
+          "mode": "source",
+          "field": "turns",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "salary_R",
+          "name": "食材损耗率",
+          "type": "number",
+          "mode": "source",
+          "field": "loss",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "salary_S",
+          "name": "顾客好评数",
+          "type": "number",
+          "mode": "source",
+          "field": "reviews",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "salary_T",
+          "name": "个人推销金额",
+          "type": "number",
+          "mode": "source",
+          "field": "sales",
+          "expr": "",
+          "writable": true
+        }
+      ]
+    },
+    {
+      "id": "att",
+      "name": "月考勤统计表",
+      "source": "att",
+      "cols": [
+        {
+          "id": "att_A",
+          "name": "姓名",
+          "type": "text",
+          "mode": "source",
+          "field": "name",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "att_B",
+          "name": "考勤月份",
+          "type": "text",
+          "mode": "source",
+          "field": "month",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "att_C",
+          "name": "休息日加班(计为加班费)(小时)",
+          "type": "number",
+          "mode": "source",
+          "field": "weekend",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "att_D",
+          "name": "节假日加班(计为加班费)(小时)",
+          "type": "number",
+          "mode": "source",
+          "field": "holiday",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "att_E",
+          "name": "应出勤天数",
+          "type": "number",
+          "mode": "source",
+          "field": "days",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "att_F",
+          "name": "实际出勤天数",
+          "type": "number",
+          "mode": "source",
+          "field": "actual",
+          "expr": "",
+          "writable": true
+        },
+        {
+          "id": "att_G",
+          "name": "证件类型",
+          "type": "text",
+          "mode": "source",
+          "field": "documentType",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "att_H",
+          "name": "证件号码",
+          "type": "text",
+          "mode": "source",
+          "field": "document",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "att_I",
+          "name": "实际出勤时长（小时）",
+          "type": "number",
+          "mode": "source",
+          "field": "hours",
+          "expr": "",
+          "writable": true
+        }
+      ]
+    },
+    {
+      "id": "param",
+      "name": "参数表",
+      "source": "param",
+      "cols": [
+        {
+          "id": "param_A",
+          "name": "参数名称",
+          "type": "text",
+          "mode": "manual",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "param_B",
+          "name": "参数值",
+          "type": "number",
+          "mode": "manual",
+          "field": "",
+          "expr": "",
+          "writable": false
+        },
+        {
+          "id": "param_C",
+          "name": "说明",
+          "type": "text",
+          "mode": "manual",
+          "field": "",
+          "expr": "",
+          "writable": false
+        }
+      ],
+      "parameterRows": [
+        {
+          "param_A": "酒水提成比例",
+          "param_B": 0.1,
+          "param_C": "服务员/收银员个人推销提成"
+        },
+        {
+          "param_A": "翻台率奖",
+          "param_B": 800,
+          "param_C": "翻台率≥5倍时发放"
+        },
+        {
+          "param_A": "好评奖",
+          "param_B": 500,
+          "param_C": "顾客好评≥50条时发放"
+        },
+        {
+          "param_A": "损耗控制奖",
+          "param_B": 600,
+          "param_C": "损耗率≤3%时发放（后厨）"
+        },
+        {
+          "param_A": "损耗扣款",
+          "param_B": -500,
+          "param_C": "损耗率>5%时扣款（后厨）"
+        },
+        {
+          "param_A": "夜宵补贴",
+          "param_B": 30,
+          "param_C": "元/次"
+        },
+        {
+          "param_A": "高温补贴",
+          "param_B": 500,
+          "param_C": "元/月（6-9月，后厨）"
+        },
+        {
+          "param_A": "工龄补贴",
+          "param_B": 100,
+          "param_C": "元/年"
+        },
+        {
+          "param_A": "工龄补贴上限",
+          "param_B": 500,
+          "param_C": "最高500元"
+        },
+        {
+          "param_A": "全勤奖",
+          "param_B": 150,
+          "param_C": "元/月"
+        },
+        {
+          "param_A": "餐补标准",
+          "param_B": 30,
+          "param_C": "元/天"
+        },
+        {
+          "param_A": "住宿补贴",
+          "param_B": 800,
+          "param_C": "元/月"
+        },
+        {
+          "param_A": "最低工资保底",
+          "param_B": 2420,
+          "param_C": "不低于当地最低工资"
+        }
+      ]
+    }
+  ]
+}

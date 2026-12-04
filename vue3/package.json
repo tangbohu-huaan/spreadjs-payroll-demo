@@ -1,0 +1,36 @@
+{
+  "name": "monthly-payroll",
+  "version": "19.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 5050"
+  },
+  "dependencies": {
+    "vue": "^3.2.37",
+    "@grapecity-software/spread-sheets-designer": "19.2.0",
+    "@grapecity-software/spread-sheets-designer-resources-cn": "19.2.0",
+    "@grapecity-software/spread-sheets-designer-vue": "19.2.0",
+    "@grapecity-software/spread-sheets": "19.2.0",
+    "@grapecity-software/spread-sheets-resources-zh": "19.2.0",
+    "@grapecity-software/spread-sheets-barcode": "19.2.0",
+    "@grapecity-software/spread-sheets-languagepackages": "19.2.0",
+    "@grapecity-software/spread-sheets-print": "19.2.0",
+    "@grapecity-software/spread-sheets-pdf": "19.2.0",
+    "@grapecity-software/spread-sheets-shapes": "19.2.0",
+    "@grapecity-software/spread-sheets-charts": "19.2.0",
+    "@grapecity-software/spread-sheets-datacharts-addon": "19.2.0",
+    "@grapecity-software/spread-sheets-slicers": "19.2.0",
+    "@grapecity-software/spread-sheets-formula-panel": "19.2.0",
+    "@grapecity-software/spread-sheets-io": "19.2.0",
+    "@grapecity-software/spread-sheets-pivot-addon": "19.2.0",
+    "@grapecity-software/spread-sheets-tablesheet": "19.2.0",
+    "@grapecity-software/spread-sheets-ganttsheet": "19.2.0",
+    "@grapecity-software/spread-sheets-reportsheet-addon": "19.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^3.0.3",
+    "vite": "^3.0.7"
+  }
+}

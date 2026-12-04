@@ -1,0 +1,974 @@
+@font-face {
+  font-family: PayrollIcons;
+  src: url("./assets/navigation.woff2") format("woff2");
+  font-display: block;
+}
+:root {
+  --accent: #941966;
+  --blue: var(--accent);
+  --ink: #251f28;
+  --sub: #716b76;
+  --line: #e6e2e7;
+  background: #f6f5f7;
+  color: var(--ink);
+}
+.payroll-app {
+  font-family: "DM Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.nav-glyph {
+  font: normal 16px/1 PayrollIcons;
+  display: inline-block;
+  width: 19px;
+  text-align: center;
+}
+.payroll-app .masthead {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  height: 64px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mast-left,
+.mast-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.wordmark {
+  display: flex;
+  align-items: center;
+  color: #231d27 !important;
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -1.8px;
+  line-height: 1;
+}
+.wordmark span {
+  font-weight: 450;
+  color: var(--accent);
+}
+.brand-mark {
+  margin-right: 10px;
+  width: 25px;
+  height: 25px;
+  display: inline-block;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 6px, #fff 6px 8px),
+    repeating-linear-gradient(90deg, #941966 0 6px, #ead1e0 6px 8px);
+  border-radius: 3px;
+  transform: skewY(-8deg);
+}
+.product-title {
+  border-left: 1px solid #d7d1d8;
+  padding-left: 20px;
+  font-size: 16px;
+  font-weight: 650;
+  color: #3c3540;
+}
+.mast-right > a {
+  font-size: 13px;
+  color: #5c5260;
+}
+.payroll-app .layout {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  min-height: calc(100vh - 64px);
+}
+.payroll-app #left-menu {
+  position: sticky;
+  top: 64px;
+  align-self: start;
+  height: calc(100dvh - 64px);
+  overflow: auto;
+  background: white;
+  border-right: 1px solid var(--line);
+  padding: 14px 12px 24px;
+  display: block;
+}
+.payroll-app #left-menu nav {
+  display: block;
+}
+#left-menu nav section + section {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid #f0ecf1;
+}
+.payroll-app .nav-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 5px 12px;
+  color: #79717b;
+  font-size: 11px;
+  letter-spacing: 1px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.nav-group span {
+  font-size: 13px;
+}
+.payroll-app #left-menu nav a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 34px;
+  margin: 2px 0;
+  padding: 7px 14px;
+  color: #514954;
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.payroll-app #left-menu nav a:hover {
+  background: #f6f3f5;
+}
+.payroll-app #left-menu nav a.active {
+  color: #89155f;
+  background: #f6eaf2;
+  font-weight: 650;
+  box-shadow: inset 3px 0 var(--accent);
+}
+#left-menu nav a i {
+  font-size: 14px;
+}
+.payroll-app main {
+  width: 100%;
+  max-width: 1650px;
+  margin: 0 auto;
+  min-width: 0;
+  padding: 20px clamp(18px, 2.8vw, 48px) 50px;
+}
+.payroll-app #crumb {
+  font-size: 12px;
+  color: #807685;
+  margin: 0 0 15px;
+}
+.payroll-app .surface,
+.payroll-app .panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 20px;
+  margin-bottom: 18px;
+  min-width: 0;
+}
+.payroll-app .panel h2,
+.surface h2 {
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.payroll-app .top h1 {
+  font-size: 27px;
+  font-weight: 680;
+  color: var(--ink);
+}
+.payroll-app .top p {
+  font-size: 13px;
+}
+@scope (.payroll-app) to (:is(#designer, #templateDesigner)) {
+  button,
+  .button,
+  input,
+  select,
+  textarea {
+    border-radius: 5px;
+    border-color: #d9d3db;
+  }
+  button:hover,
+  .button:hover {
+    border-color: #b883a6;
+    background: #f9f2f7;
+  }
+  .primary,
+  .primary:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible {
+    outline: 2px solid #b23c89;
+    outline-offset: 2px;
+  }
+  th {
+    background: #f7f5f8;
+    color: #665c69;
+  }
+  td,
+  th {
+    border-color: #ece9ed;
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--ink);
+  }
+  .steps .on,
+  .steps .on:hover {
+    background: #f8eaf3;
+    color: var(--accent);
+    border-color: #d9abc9;
+  }
+}
+.portal-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 15px;
+  margin-bottom: 18px;
+  align-items: end;
+}
+.portal-filters .field {
+  font-size: 12px;
+  color: var(--sub);
+  min-width: 110px;
+  flex: 1 1 125px;
+}
+.portal-filters .field input,
+.portal-filters select {
+  width: 100%;
+  margin-top: 4px;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 13px;
+}
+.portal-filters + .tablewrap {
+  margin-top: 8px;
+}
+.payroll-app .hero {
+  color: white;
+  border-radius: 10px;
+  background: #921666 url("/images/spreadjs-hero.jpg") center center/cover
+    no-repeat;
+  padding: 32px 36px;
+  min-height: 195px;
+  display: flex;
+  align-items: center;
+}
+.hero > div {
+  max-width: 52%;
+}
+.payroll-app .hero h1 {
+  color: white;
+  font-size: clamp(28px, 3.1vw, 44px);
+  line-height: 1.18;
+  font-weight: 680;
+  letter-spacing: -1.5px;
+  margin: 0;
+}
+.hero p {
+  font-size: 14px;
+  color: #fff;
+  margin: 12px 0 18px;
+  line-height: 1.7;
+}
+.payroll-app .hero-main {
+  background: white;
+  border: 1px solid white;
+  color: #861059;
+  font-weight: 650;
+  padding: 8px 16px;
+}
+.payroll-app .hero-link {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  margin-left: 16px;
+  font-size: 13px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.metrics > a {
+  padding: 16px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: #655b68;
+}
+.metric-icon {
+  border-radius: 9px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: #f7eaf2;
+  color: #9a276e;
+}
+.metrics > a:nth-child(2) .metric-icon {
+  background: #eeeaf8;
+  color: #6e579b;
+}
+.metrics > a:nth-child(3) .metric-icon {
+  background: #fcf1e5;
+  color: #986119;
+}
+.metrics > a:nth-child(4) .metric-icon {
+  background: #e7f3ef;
+  color: #287761;
+}
+.metrics > a span {
+  font-size: 12px;
+}
+.metrics b {
+  display: block;
+  font:
+    650 26px/1.25 "DM Sans",
+    sans-serif;
+  color: var(--ink);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.home-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 2.6fr) minmax(200px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.section-title,
+.register-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.section-title a,
+.row-title,
+.portal-filters label {
+  font-size: 13px;
+}
+.row-title {
+  font-weight: 600;
+  color: #332a36;
+}
+.sub-line {
+  display: block;
+  font-size: 11px;
+  color: var(--sub);
+  margin-top: 4px;
+}
+.home-lower td,
+.home-lower th {
+  padding: 10px 8px;
+  font-size: 12px;
+}
+.shortcuts > button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 0;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: white;
+}
+.shortcuts > button:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.shortcuts > button .nav-glyph {
+  background: #f5edf3;
+  color: var(--accent);
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  border-radius: 6px;
+}
+.shortcuts > button span {
+  flex: 1;
+}
+.shortcuts > button b,
+.shortcuts > button small {
+  display: block;
+  font-size: 13px;
+}
+.shortcuts > button small {
+  font-size: 11px;
+  color: var(--sub);
+  margin-top: 3px;
+}
+.shortcuts em {
+  color: #887f8c;
+  font-style: normal;
+}
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 15px;
+}
+.template-card {
+  padding: 19px;
+  border: 1px solid var(--line);
+  border-top: 3px solid #b975a3;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+}
+.template-card .cardhead i {
+  font-size: 24px;
+  color: var(--accent);
+}
+.template-card p {
+  color: var(--sub);
+  font-size: 13px;
+  flex: 1;
+  margin: 8px 0 14px;
+}
+.empty-state {
+  text-align: center;
+  padding: 30px 12px;
+  color: var(--sub);
+}
+.empty-state .nav-glyph {
+  color: #a28d9d;
+  margin-bottom: 8px;
+  font-size: 22px;
+}
+.empty-state .button,
+.empty-state button {
+  margin-top: 10px;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.detail-grid > div {
+  background: white;
+  padding: 14px 18px;
+}
+.detail-grid small,
+.detail-grid b {
+  display: block;
+}
+.detail-grid small {
+  font-size: 12px;
+  color: var(--sub);
+  margin-bottom: 4px;
+}
+.workflow,
+.book-guide,
+.pager {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.workflow {
+  margin: 12px 0 18px;
+}
+.workflow span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.workflow i {
+  font-style: normal;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  background: #eae7ec;
+}
+.workflow .current i {
+  background: var(--accent);
+  color: white;
+}
+.book-guide {
+  background: #f9f4f8;
+  padding: 12px 14px;
+  border: 1px solid #e7d6e1;
+  margin-bottom: 12px;
+  border-radius: 6px;
+}
+.book-guide > div {
+  margin-right: auto;
+}
+.book-guide b,
+.book-guide span {
+  display: block;
+}
+.book-guide span {
+  font-size: 12px;
+  color: var(--sub);
+}
+.pager {
+  justify-content: flex-end;
+  font-size: 12px;
+  margin-top: 14px;
+}
+.menu-toggle,
+.menu-shade {
+  display: none;
+}
+@media (max-width: 1150px) {
+  .payroll-app .layout {
+    grid-template-columns: 178px minmax(0, 1fr);
+  }
+  .home-lower {
+    grid-template-columns: 1fr;
+  }
+  .shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .shortcuts h2 {
+    grid-column: 1/-1;
+  }
+  .shortcuts > button {
+    padding: 6px !important;
+    border: 0;
+  }
+}
+@media (max-width: 800px), (max-width: 900px) and (max-height: 520px) {
+  .payroll-app .masthead {
+    height: 56px;
+    padding: 0 12px;
+  }
+  .mast-right > a,
+  .product-title {
+    display: none;
+  }
+  .mast-left,
+  .mast-right {
+    gap: 10px;
+  }
+  .menu-toggle {
+    display: block;
+    border: 0;
+    background: transparent;
+    font-size: 20px;
+    padding: 6px;
+  }
+  .payroll-app .layout {
+    display: block;
+  }
+  .payroll-app #left-menu {
+    display: none;
+    position: fixed;
+    top: 56px;
+    left: 0;
+    bottom: 0;
+    height: calc(100dvh - 56px);
+    width: 210px;
+    z-index: 14;
+  }
+  .payroll-app #left-menu.opened {
+    display: block;
+  }
+  .menu-shade {
+    display: block;
+    position: fixed;
+    inset: 56px 0 0;
+    background: #21162266;
+    z-index: 13;
+    border: 0;
+  }
+  .payroll-app main {
+    padding: 15px 12px 35px;
+  }
+  .payroll-app .hero {
+    padding: 20px;
+    min-height: 160px;
+    background-position: 35% center;
+  }
+  .hero > div {
+    max-width: 68%;
+  }
+  .hero p {
+    font-size: 12px;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .metrics > a {
+    padding: 12px;
+  }
+  .detail-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .shortcuts {
+    display: block;
+  }
+  .payroll-app .surface,
+  .payroll-app .panel {
+    padding: 14px;
+  }
+  .hero-link {
+    display: none;
+  }
+  .portal-filters .field {
+    flex-basis: 40%;
+  }
+  .home-lower {
+    display: block;
+  }
+}
+.person-picker {
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 6px;
+  margin-top: 8px;
+}
+.person-picker #personList {
+  max-height: 190px;
+  overflow: auto;
+  margin: 9px 0;
+}
+.person-picker #personList label {
+  display: block;
+  padding: 4px;
+}
+.payroll-app .wide-dialog {
+  width: min(1160px, 96vw);
+  max-width: 96vw;
+}
+.preview-workspace {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  border: 1px solid var(--line);
+  height: min(54vh, 500px);
+}
+.preview-workspace > div:first-child {
+  background: #f8f6f8;
+  padding: 12px;
+  overflow: auto;
+}
+.preview-workspace b,
+.preview-workspace small {
+  display: block;
+}
+.preview-workspace p {
+  margin: 14px 0;
+}
+#templateGrid {
+  height: 100%;
+  min-width: 0;
+}
+@media (max-width: 800px) {
+  .preview-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .preview-workspace > div:first-child {
+    display: none;
+  }
+}
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 184px;
+  gap: 12px;
+  align-items: start;
+}
+.workbook-pane {
+  min-width: 0;
+}
+.process-rail {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 7px;
+  padding: 16px;
+}
+.process-rail h2 {
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+.process-step {
+  display: flex;
+  gap: 9px;
+  position: relative;
+  padding: 0 0 22px;
+}
+.process-step:not(:nth-last-child(2))::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 23px;
+  bottom: 0;
+  border-left: 1px solid #e7d0df;
+}
+.process-step i {
+  position: relative;
+  background: #f6e7f0;
+  color: var(--accent);
+  font-style: normal;
+  font-size: 12px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  flex: none;
+}
+.process-step b,
+.process-step small {
+  display: block;
+}
+.process-step small {
+  font-size: 12px;
+  color: var(--sub);
+  margin: 3px 0 8px;
+}
+.process-step button {
+  font-size: 12px;
+}
+@media (max-width: 1100px) {
+  .workbench {
+    display: flex;
+    flex-direction: column;
+  }
+  .workbook-pane,
+  .process-rail {
+    width: 100%;
+  }
+  .process-rail {
+    order: -1;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .process-rail h2 {
+    margin: 0;
+    font-size: 14px;
+  }
+  .process-step {
+    padding: 0;
+    align-items: center;
+  }
+  .process-step b,
+  .process-step small,
+  .process-step::before {
+    display: none !important;
+  }
+  .process-rail > button {
+    margin-left: auto;
+  }
+}
+
+/* Keep the navigation, workspace and native spreadsheet in the viewport. */
+.payroll-app {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.payroll-app .masthead { flex: none; }
+.payroll-app .layout {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+.payroll-app #left-menu { height: 100%; }
+.payroll-app main {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 12px;
+}
+.payroll-app #crumb { flex: none; }
+.payroll-app #view {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.payroll-app .workbook-page,
+.payroll-app .list-page {
+  max-width: none;
+  padding: 7px clamp(10px, 1.2vw, 22px) 8px;
+}
+.payroll-app :is(.workbook-page, .list-page) #crumb { margin-bottom: 3px; }
+.payroll-app :is(.workbook-page, .list-page) #view {
+  display: flex;
+  flex-direction: column;
+}
+.payroll-app :is(.workbook-page, .list-page) .top {
+  flex: none;
+  margin-bottom: 8px;
+  gap: 6px 12px;
+}
+.payroll-app :is(.workbook-page, .list-page) .top h1,
+.payroll-app .studio-title h1 { font-size: 21px; line-height: 1.3; }
+.payroll-app :is(.workbook-page, .list-page) .top p { margin-top: 1px; }
+.studio-bar, .input-navigation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+}
+.studio-bar { flex: none; padding: 2px 0 7px; }
+.studio-title p { margin: 0; }
+.studio-bar label { display: inline-flex; align-items: center; gap: 6px; }
+.studio-bar .actions { margin-left: auto; }
+.studio-bar input { width: clamp(10em, 16vw, 22em); }
+#designStatus { color: #76305f; font-size: 12px; overflow-wrap: anywhere; }
+.studio-bar input, .studio-bar button, .workbook-page .top button,
+.input-navigation select { padding: 4px 9px; }
+.template-studio {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: white;
+}
+#templateDesigner { position: absolute; inset: 0; }
+.payroll-app .workbench {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+}
+.workbook-pane { display: flex; flex-direction: column; min-height: 0; }
+.input-navigation {
+  flex: none;
+  padding: 5px 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+}
+.payroll-app .workbook-pane .sheetbox { flex: 1; height: auto; min-height: 0; }
+.process-rail { align-self: start; max-height: 100%; overflow: auto; }
+
+/* Long single-table views keep filters, actions and pagination in place. */
+.payroll-app .list-page #view > :not(.panel) { flex-shrink: 0; }
+.payroll-app .list-page .panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: min(150px, 35dvh);
+  padding: 12px;
+  margin-bottom: 0;
+}
+.list-page .panel > * { flex-shrink: 0; }
+.list-page .panelhead, .list-page .portal-filters, .list-page .filters { margin-bottom: 8px; }
+.list-page .stats { margin: 6px 0; }
+.list-page .stat { padding: 6px 12px; }
+.list-page .box { padding: 6px 10px; margin: 2px 0 8px; }
+.list-page .panel > :is(#entries, #datasetRows, #rows, .tablewrap) {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  max-height: none;
+}
+.list-page :is(#entries, #datasetRows, #rows) > .tablewrap { overflow: visible; }
+.list-page .tablewrap th { position: sticky; top: 0; z-index: 1; }
+.list-page .pager { margin-top: 8px; }
+.payroll-app .wide-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: 90dvh;
+}
+.wide-dialog .preview-workspace { flex: 1 1 auto; min-height: 0; grid-template-rows: minmax(0,1fr); }
+
+@media (max-width: 1100px) {
+  .workbook-pane { flex: 1; }
+  .process-rail {
+    flex: none;
+    align-self: stretch;
+    padding: 4px 8px;
+    gap: 8px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 800px) {
+  .payroll-app #left-menu { height: auto; }
+  .studio-bar { gap: 4px 8px; }
+  .studio-bar .actions { gap: 4px; }
+  .studio-title { flex-basis: 100%; }
+  .input-navigation .note { font-size: 11px; }
+  .process-rail h2, .process-step i { display: none; }
+  .list-page .portal-filters { gap: 4px 8px; }
+  .list-page .stat b { font-size: 18px; }
+}
+
+/* Compound forms keep their page actions visible while each section can scroll. */
+.payroll-app .panel-page #view {
+  display: flex;
+  flex-direction: column;
+}
+.panel-page #view > :not(.panel) { flex: none; }
+.payroll-app .panel-page .panel {
+  min-height: 0;
+  overflow: auto;
+  margin-bottom: 8px;
+  padding: 12px 16px;
+}
+.payroll-app .panel-page .top { margin-bottom: 8px; }
+.panel-page .foot { margin-top: 6px; }
+.panel-page .panelhead { margin-bottom: 6px; }
+.panel-page .resulttable { max-height: none; }
+.panel-page .detail-grid { margin-bottom: 8px; }
+.panel-page .detail-grid > div { padding: 5px 12px; }
+.payroll-app main[data-page="overview"] #view { display: flex; flex-direction: column; }
+.payroll-app .home-lower { min-height: 0; overflow: auto; }
+@media (max-height: 520px) {
+  .payroll-app .masthead { height: 38px; }
+  .payroll-app #left-menu { top: 38px; }
+  .payroll-app .menu-shade { top: 38px; }
+  .payroll-app .workbook-page #crumb { display: none; }
+  .payroll-app #left-menu.opened { height: auto; }
+  .workbook-page .process-rail { padding-block: 2px; }
+  .workbook-page .input-navigation { padding-block: 2px; flex-wrap: nowrap; overflow-x: auto; }
+  .workbook-page .input-navigation > * { flex: none; }
+  .workbook-page .process-rail h2, .workbook-page .process-step i { display: none; }
+  .workbook-page .input-navigation .note { display: none; }
+  .payroll-app .workbook-page .top { margin-bottom: 4px; }
+  .workbook-page .workbench { gap: 4px; }
+  .payroll-app .list-page .stat { padding-block: 2px; }
+  .payroll-app .panel-page #crumb { margin-bottom: 3px; }
+}
+@media (min-width: 640px) and (max-height: 520px) {
+  .list-page .portal-filters .field { flex: 1 1 95px; }
+  .payroll-app .list-page .panelhead { margin-bottom: 2px; }
+  .payroll-app .panel-page { padding: 4px 12px; }
+  .panel-page .detail-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .panel-page .detail-grid > div { padding: 2px 6px; }
+  .panel-page .detail-grid b { font-size: 12px; }
+  .payroll-app .panel-page .panel { padding: 6px 12px; margin-bottom: 4px; }
+  .payroll-app .list-page #crumb { display: none; }
+  .payroll-app .list-page .stats { grid-template-columns: repeat(auto-fit, minmax(92px,1fr)); }
+}
+@media (min-width: 640px) and (max-height: 520px) {
+  .payroll-app main[data-page="result"] .panel { min-height: 0; padding: 4px 10px; }
+  main[data-page="result"] .stat b { font-size: 16px; }
+  main[data-page="result"] .filters { margin-bottom: 3px; }
+  main[data-page="result"] :is(.actions, .filters) :is(button, select, input) { padding: 3px 8px; }
+}
